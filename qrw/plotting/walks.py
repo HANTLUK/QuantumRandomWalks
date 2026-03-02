@@ -1,12 +1,11 @@
 import numpy as np
 import io
 import matplotlib.pyplot as plt
-from numpy import linalg as la
-from qiskit import quantum_info as qi
 
-import limit_theorem as LT
-import parametrization_walks as PW
-import simulation_walks as SW
+import qrw.analytics.limit_theorem as LT
+import qrw.core.parametrization as PW
+import qrw.core.simulation as SW
+from qrw._paths import TABS_DIR, PLOTS_DIR
 
 
 def walk_variance(theta,time):
@@ -26,12 +25,12 @@ def plot_variance_quantum(angles: np.ndarray, time: int = 20, name: str = ""):
         variances = walk_variance(angle,time)
         ax.plot(t,variances[1:],c=str(0.7*np.abs(np.cos(angle))))
         ax.plot(t,np.sqrt(1-np.sin(angle))*t,c=str(0.7*np.abs(np.cos(angle))))
-    plt.savefig(f"Plots/Walk_Variance{name}.png",dpi=150)
+    plt.savefig(PLOTS_DIR / f"Walk_Variance{name}.png",dpi=150)
 
 def tab_variance_quantum(angles: np.ndarray, time: int = 20, name: str = ""):
     ts = np.arange(1,time+1,1)
     variances = [walk_variance(angle,time) for angle in angles]
-    with io.open(f"Tabs/Variances_Quantum_{name}.dat","w") as file:
+    with io.open(TABS_DIR / f"Variances_Quantum_{name}.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(variance[i]) for variance in variances])+"\n")
 
@@ -52,16 +51,16 @@ def plot_variance_classical(corrs: float, bias: float = 0.5, time: int = 20, nam
         variances = correlated_variance(corr,bias,time)
         ax.plot(t,variances[1:],c=str(0.7*np.abs(corr)))
         ax.plot(t,np.sqrt((1+corr)/(1-corr))*np.sqrt(t),c=str(0.7*np.abs(corr)))
-    plt.savefig(f"Plots/Correlated_Variance_{name}.png",dpi=150)
+    plt.savefig(PLOTS_DIR / f"Correlated_Variance_{name}.png",dpi=150)
     plt.close()
 
 def tab_variance_classical(corrs: list, bias: float = 0.5, time: int = 20, name: str = ""):
     ts = np.arange(1,time+1,1)
     variances = [correlated_variance(corr,bias,time) for corr in corrs]
-    with io.open(f"Tabs/Correlated_Variance_{name}.dat","w") as file:
+    with io.open(TABS_DIR / f"Correlated_Variance_{name}.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(variance[i]+10**(-10)) for variance in variances])+"\n")
-    with io.open(f"Tabs/Correlated_Variance_{name}_ext.dat","w") as file:
+    with io.open(TABS_DIR / f"Correlated_Variance_{name}_ext.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(np.sqrt((1+corr)/(1-corr))*np.sqrt(t)) for corr in corrs])+"\n")
 
@@ -79,7 +78,7 @@ def plot_probs(t: int = 10, val: int = 1, theta: float = 0.1*np.pi, name: str = 
     ax.set_xlim([0,0.5*np.pi])
     prob = np.array([[np.cos(theta)**(-2*(t-1))*LT.probs_a_new_type(PW.unitary_theta(theta),PW.psi_param(thgamma,phi),t)[val] for thgamma,phi in zip(thgammas,phis)] for thgammas,phis in zip(TH,PHI)])
     ax.scatter(PHI,TH,prob)
-    plt.savefig(f"Plots/plot_probs_{name}.png",dpi=150)
+    plt.savefig(PLOTS_DIR / f"plot_probs_{name}.png",dpi=150)
 
 
 def plot_entropies(t: int = 10, theta: float = 0.1*np.pi, name: str = ""):
@@ -98,7 +97,7 @@ def plot_entropies(t: int = 10, theta: float = 0.1*np.pi, name: str = ""):
         return - np.sum(np.log(probs)*np.array(probs))
     entropies = np.array([[entropy(LT.probs_a_new_type(PW.unitary_theta(theta),PW.psi_param(thgamma,phi),t)) for thgamma,phi in zip(thgammas,phis)] for thgammas,phis in zip(TH,PHI)])
     ax.scatter(PHI,TH,entropies)
-    plt.savefig(f"Plots/plot_entropies_{name}.png",dpi=150)
+    plt.savefig(PLOTS_DIR / f"plot_entropies_{name}.png",dpi=150)
 
 
 if __name__ == "__main__":
@@ -106,7 +105,7 @@ if __name__ == "__main__":
     angles = np.pi/2*(-np.exp(-3*np.linspace(0,1,20))+(1+np.exp(-3)))
     plot_variance_quantum(angles,t)
     tab_variance_quantum(angles,t)
-    
+
     n = 20
     bias = 0.5
     correlations = np.linspace(-1,1,n)
