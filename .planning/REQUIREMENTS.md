@@ -22,8 +22,8 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 
 ### Module Migration
 
-- [ ] **MIG-01**: `parametrization_walks.py` migrated to `qrw/core/parametrization.py` with absolute imports
-- [ ] **MIG-02**: `simulation_walks.py` migrated to `qrw/core/simulation.py` with absolute imports
+- [x] **MIG-01**: `parametrization_walks.py` migrated to `qrw/core/parametrization.py` with absolute imports
+- [x] **MIG-02**: `simulation_walks.py` migrated to `qrw/core/simulation.py` with absolute imports
 - [ ] **MIG-03**: `closed_form.py` migrated to `qrw/analytics/closed_form.py` with absolute imports
 - [ ] **MIG-04**: `limit_theorem.py` migrated to `qrw/analytics/limit_theorem.py` with absolute imports
 - [ ] **MIG-05**: `limiting_distribution.py` split — math to `qrw/analytics/limiting_distribution.py`, plotting to `qrw/plotting/distributions.py`
@@ -94,8 +94,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | PKG-02 | Phase 2 | Complete (2026-03-02) |
 | PKG-03 | Phase 2 | Complete (2026-03-02) |
 | PKG-04 | Phase 2 | Complete (2026-03-02) |
-| MIG-01 | Phase 3 | Pending |
-| MIG-02 | Phase 3 | Pending |
+| MIG-01 | Phase 3 | Complete (2026-03-02) |
+| MIG-02 | Phase 3 | Complete (2026-03-02) |
 | MIG-03 | Phase 3 | Pending |
 | MIG-04 | Phase 3 | Pending |
 | MIG-05 | Phase 3 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-02 after 02-01 plan completion (PKG-01, PKG-02, PKG-03, PKG-04 marked complete)*
+*Last updated: 2026-03-02 after 03-01 plan completion (MIG-01, MIG-02 marked complete)*

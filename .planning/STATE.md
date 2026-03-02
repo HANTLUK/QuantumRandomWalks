@@ -2,26 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-02T17:53:51.168Z"
-progress:
-  total_phases: 2
-  completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
----
-
----
-gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-02T17:48:30Z"
+last_updated: "2026-03-02T18:41:00Z"
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 2
-  completed_plans: 2
+  total_plans: 3
+  completed_plans: 3
 ---
 
 # Project State
@@ -35,19 +22,19 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 
 ## Current Position
 
-Phase: 2 of 5 (Package Skeleton and Infrastructure) — COMPLETE
-Plan: 1 of 1 in current phase — COMPLETE
-Status: Plan 02-01 complete — installable qrw package with path infrastructure established
-Last activity: 2026-03-02 — Created pyproject.toml, qrw package tree, _paths.py, verified editable install
+Phase: 3 of 5 (Module Migration) — IN PROGRESS
+Plan: 1 of 4 in current phase — COMPLETE
+Status: Plan 03-01 complete — core layer (parametrization, simulation) migrated to qrw/core/, Makefile rewritten with explicit targets
+Last activity: 2026-03-02 — Migrated parametrization_walks.py and simulation_walks.py to qrw/core/ via git mv, rewrote Makefile
 
-Progress: [██░░░░░░░░] 20%
+Progress: [███░░░░░░░] 30%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 2
-- Average duration: 2 min
-- Total execution time: 0.07 hours
+- Total plans completed: 3
+- Average duration: 3 min
+- Total execution time: 0.08 hours
 
 **By Phase:**
 
@@ -55,10 +42,11 @@ Progress: [██░░░░░░░░] 20%
 |-------|-------|-------|----------|
 | 01-pre-restructuring-audit | 1 | 2 min | 2 min |
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
+| 03-module-migration | 1 of 4 | 5 min | 5 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2 min), 02-01 (2 min)
-- Trend: Consistent 2-min execution for infrastructure phases
+- Last 5 plans: 01-01 (2 min), 02-01 (2 min), 03-01 (5 min)
+- Trend: Consistent fast execution for migration phases
 
 *Updated after each plan completion*
 
@@ -83,6 +71,10 @@ Recent decisions affecting current work:
 - [02-01]: PROJECT_ROOT via Path(__file__).resolve().parent.parent — resolve() ensures symlink-safe absolute path
 - [02-01]: Output dirs auto-created at module import time via _make() helper — mkdir(parents=True, exist_ok=True)
 - [02-01]: Module-level path constants (not functions) — simpler for this use case per RESEARCH.md recommendation
+- [03-01]: git mv used for file rename to preserve git log --follow history chain
+- [03-01]: Dead imports removed from simulation.py (matplotlib, io) — never used in function bodies, pure computation module
+- [03-01]: Makefile python_files renamed to python_targets — clarifies these are Make targets not filenames
+- [03-01]: Explicit Makefile targets point to future qrw.X.Y paths — becomes functional incrementally as modules migrate
 
 ### Pending Todos
 
@@ -93,9 +85,10 @@ None.
 - Gnuplot pipeline is a four-point integration (Python → .dat → gnuplot → .tex/.pdf → LaTeX) — must migrate atomically in Phase 4
 - Qiskit `.data` attribute stability across versions — smoke test needed in Phase 3 (was deferred from Phase 2)
 - Future installs in network-isolated environments need `pip install editables` before `pip install -e . --no-build-isolation`
+- analytics layer (limit_theorem.py, closed_form.py) imports `import parametrization_walks as PW` — must update to `import qrw.core.parametrization as PW` in 03-02
 
 ## Session Continuity
 
-Last session: 2026-03-02T17:48:30Z
-Stopped at: Completed 02-01-PLAN.md — qrw package skeleton with editable install verified
-Resume file: .planning/phases/02-package-skeleton-and-infrastructure/02-01-SUMMARY.md
+Last session: 2026-03-02T18:41:00Z
+Stopped at: Completed 03-01-PLAN.md — core layer migrated (parametrization, simulation), Makefile rewritten
+Resume file: .planning/phases/03-module-migration/03-01-SUMMARY.md

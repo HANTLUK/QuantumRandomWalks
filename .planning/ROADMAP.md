@@ -60,7 +60,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 03-01-PLAN.md — Migrate core layer (parametrization_walks.py, simulation_walks.py) and rewrite Makefile to explicit targets
+- [x] 03-01-PLAN.md — Migrate core layer (parametrization_walks.py, simulation_walks.py) and rewrite Makefile to explicit targets
 - [ ] 03-02-PLAN.md — Migrate analytics layer (closed_form.py, limit_theorem.py) and split limiting_distribution.py into math/plotting halves
 - [ ] 03-03-PLAN.md — Migrate plotting layer (plot_walks.py, plot_parameters.py)
 - [ ] 03-04-PLAN.md — Migrate animation + coin layer (animation_walks.py, Quantum_Coin.py, symmetry_walk.py) and verify MIG-11 import compliance
@@ -97,6 +97,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Pre-Restructuring Audit | 1/1 | Complete | 2026-03-02 |
 | 2. Package Skeleton and Infrastructure | 1/1 | Complete | 2026-03-02 |
-| 3. Module Migration | 0/4 | Not started | - |
+| 3. Module Migration | 1/4 | In progress | - |
 | 4. Output Directory and Gnuplot Pipeline | 0/TBD | Not started | - |
 | 5. Documentation, Type Hints, and Polish | 0/TBD | Not started | - |
