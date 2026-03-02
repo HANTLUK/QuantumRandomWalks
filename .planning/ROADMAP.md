@@ -28,7 +28,10 @@ Decimal phases appear between their surrounding integers in numeric order.
   1. Running `flake8 --select=F811 plot_walks.py` reports zero duplicate-definition warnings
   2. `plot_probs` and `plot_entropies` each exist as a single canonical definition in `plot_walks.py`
   3. `Quantum_Coin.py` either runs without `NameError` or its broken status is documented with a clear migration plan for Phase 3
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 01-01-PLAN.md — Remove duplicate function definitions from plot_walks.py and implement missing probs()/symmetric_coin() in Quantum_Coin.py
 
 ### Phase 2: Package Skeleton and Infrastructure
 **Goal**: An installable `qrw` package skeleton exists with path infrastructure in place, so every subsequent module migration can use correct absolute imports and output paths from the start
@@ -83,7 +86,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Restructuring Audit | 0/TBD | Not started | - |
+| 1. Pre-Restructuring Audit | 0/1 | Not started | - |
 | 2. Package Skeleton and Infrastructure | 0/TBD | Not started | - |
 | 3. Module Migration | 0/TBD | Not started | - |
 | 4. Output Directory and Gnuplot Pipeline | 0/TBD | Not started | - |
