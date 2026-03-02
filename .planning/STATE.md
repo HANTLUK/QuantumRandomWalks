@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-02T18:41:00Z"
+last_updated: "2026-03-02T18:44:06Z"
 progress:
   total_phases: 5
   completed_phases: 2
-  total_plans: 3
-  completed_plans: 3
+  total_plans: 4
+  completed_plans: 4
 ---
 
 # Project State
@@ -23,11 +23,11 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 3 of 5 (Module Migration) — IN PROGRESS
-Plan: 1 of 4 in current phase — COMPLETE
-Status: Plan 03-01 complete — core layer (parametrization, simulation) migrated to qrw/core/, Makefile rewritten with explicit targets
-Last activity: 2026-03-02 — Migrated parametrization_walks.py and simulation_walks.py to qrw/core/ via git mv, rewrote Makefile
+Plan: 2 of 4 in current phase — COMPLETE
+Status: Plan 03-02 complete — analytics layer (closed_form, limit_theorem) migrated to qrw/analytics/, limiting_distribution.py split into math/plotting halves
+Last activity: 2026-03-02 — Migrated closed_form.py and limit_theorem.py to qrw/analytics/ via git mv; split limiting_distribution.py into qrw/analytics/limiting_distribution.py and qrw/plotting/distributions.py
 
-Progress: [███░░░░░░░] 30%
+Progress: [████░░░░░░] 40%
 
 ## Performance Metrics
 
@@ -42,10 +42,10 @@ Progress: [███░░░░░░░] 30%
 |-------|-------|-------|----------|
 | 01-pre-restructuring-audit | 1 | 2 min | 2 min |
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
-| 03-module-migration | 1 of 4 | 5 min | 5 min |
+| 03-module-migration | 2 of 4 | 8 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2 min), 02-01 (2 min), 03-01 (5 min)
+- Last 5 plans: 01-01 (2 min), 02-01 (2 min), 03-01 (5 min), 03-02 (3 min)
 - Trend: Consistent fast execution for migration phases
 
 *Updated after each plan completion*
@@ -75,6 +75,10 @@ Recent decisions affecting current work:
 - [03-01]: Dead imports removed from simulation.py (matplotlib, io) — never used in function bodies, pure computation module
 - [03-01]: Makefile python_files renamed to python_targets — clarifies these are Make targets not filenames
 - [03-01]: Explicit Makefile targets point to future qrw.X.Y paths — becomes functional incrementally as modules migrate
+- [03-02]: git rm -f used for limiting_distribution.py — content split into two files (1:2 relationship), git mv not applicable
+- [03-02]: Dead matplotlib import removed from limit_theorem.py — plt never used in any function body or __main__ block
+- [03-02]: No __main__ block in qrw/analytics/limiting_distribution.py — pure math module; __main__ lives in qrw/plotting/distributions.py
+- [03-02]: All hardcoded path strings replaced with TABS_DIR/PLOTS_DIR constants from qrw._paths in distributions.py
 
 ### Pending Todos
 
@@ -85,10 +89,10 @@ None.
 - Gnuplot pipeline is a four-point integration (Python → .dat → gnuplot → .tex/.pdf → LaTeX) — must migrate atomically in Phase 4
 - Qiskit `.data` attribute stability across versions — smoke test needed in Phase 3 (was deferred from Phase 2)
 - Future installs in network-isolated environments need `pip install editables` before `pip install -e . --no-build-isolation`
-- analytics layer (limit_theorem.py, closed_form.py) imports `import parametrization_walks as PW` — must update to `import qrw.core.parametrization as PW` in 03-02
+- plotting layer (plot_walks.py, plot_parameters.py) still at root — must migrate in 03-03
 
 ## Session Continuity
 
-Last session: 2026-03-02T18:41:00Z
-Stopped at: Completed 03-01-PLAN.md — core layer migrated (parametrization, simulation), Makefile rewritten
-Resume file: .planning/phases/03-module-migration/03-01-SUMMARY.md
+Last session: 2026-03-02T18:44:06Z
+Stopped at: Completed 03-02-PLAN.md — analytics layer migrated (closed_form, limit_theorem), limiting_distribution.py split into math/plotting halves
+Resume file: .planning/phases/03-module-migration/03-02-SUMMARY.md
