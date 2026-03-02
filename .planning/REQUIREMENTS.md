@@ -27,8 +27,8 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 - [x] **MIG-03**: `closed_form.py` migrated to `qrw/analytics/closed_form.py` with absolute imports
 - [x] **MIG-04**: `limit_theorem.py` migrated to `qrw/analytics/limit_theorem.py` with absolute imports
 - [x] **MIG-05**: `limiting_distribution.py` split — math to `qrw/analytics/limiting_distribution.py`, plotting to `qrw/plotting/distributions.py`
-- [ ] **MIG-06**: `plot_walks.py` migrated to `qrw/plotting/walks.py` with absolute imports
-- [ ] **MIG-07**: `plot_parameters.py` migrated to `qrw/plotting/parameters.py` with absolute imports
+- [x] **MIG-06**: `plot_walks.py` migrated to `qrw/plotting/walks.py` with absolute imports
+- [x] **MIG-07**: `plot_parameters.py` migrated to `qrw/plotting/parameters.py` with absolute imports
 - [ ] **MIG-08**: `animation_walks.py` migrated to `qrw/animation/walks.py` with absolute imports
 - [ ] **MIG-09**: `Quantum_Coin.py` migrated to `qrw/coin/correlation.py` (with fixes from CLEAN-03)
 - [ ] **MIG-10**: `symmetry_walk.py` migrated to `qrw/coin/symmetry.py` with absolute imports
@@ -99,8 +99,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 | MIG-03 | Phase 3 | Complete (2026-03-02) |
 | MIG-04 | Phase 3 | Complete (2026-03-02) |
 | MIG-05 | Phase 3 | Complete (2026-03-02) |
-| MIG-06 | Phase 3 | Pending |
-| MIG-07 | Phase 3 | Pending |
+| MIG-06 | Phase 3 | Complete (2026-03-02) |
+| MIG-07 | Phase 3 | Complete (2026-03-02) |
 | MIG-08 | Phase 3 | Pending |
 | MIG-09 | Phase 3 | Pending |
 | MIG-10 | Phase 3 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-02 after 03-02 plan completion (MIG-03, MIG-04, MIG-05 marked complete)*
+*Last updated: 2026-03-02 after 03-03 plan completion (MIG-06, MIG-07 marked complete)*
