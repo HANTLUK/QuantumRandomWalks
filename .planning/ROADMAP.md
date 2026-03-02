@@ -42,7 +42,10 @@ Plans:
   2. `python -c "import qrw"` succeeds in any working directory
   3. `qrw/_paths.py` exists and all output path constants resolve correctly regardless of working directory
   4. All subpackage `__init__.py` files exist (core, analytics, plotting, animation, coin)
-**Plans**: TBD
+**Plans**: 1 plan
+
+Plans:
+- [ ] 02-01-PLAN.md — Create package skeleton (pyproject.toml, qrw/ directory tree, __init__.py files, _paths.py) and verify editable install
 
 ### Phase 3: Module Migration
 **Goal**: All Python logic lives inside `qrw/` subpackages with correct absolute imports, following the dependency hierarchy from foundation to output layers
@@ -87,7 +90,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Pre-Restructuring Audit | 1/1 | Complete | 2026-03-02 |
-| 2. Package Skeleton and Infrastructure | 0/TBD | Not started | - |
+| 2. Package Skeleton and Infrastructure | 0/1 | Planned | - |
 | 3. Module Migration | 0/TBD | Not started | - |
 | 4. Output Directory and Gnuplot Pipeline | 0/TBD | Not started | - |
 | 5. Documentation, Type Hints, and Polish | 0/TBD | Not started | - |
