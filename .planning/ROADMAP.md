@@ -12,7 +12,7 @@ Transforms 10 flat Python scripts at the project root into a properly organized 
 
 Decimal phases appear between their surrounding integers in numeric order.
 
-- [ ] **Phase 1: Pre-Restructuring Audit** - Resolve duplicate functions and broken references before any file moves
+- [x] **Phase 1: Pre-Restructuring Audit** - Resolve duplicate functions and broken references before any file moves
 - [ ] **Phase 2: Package Skeleton and Infrastructure** - Create installable `qrw/` package with path infrastructure
 - [ ] **Phase 3: Module Migration** - Migrate all Python modules into `qrw/` subpackages in dependency order
 - [ ] **Phase 4: Output Directory and Gnuplot Pipeline** - Consolidate output dirs and migrate gnuplot pipeline as atomic unit
@@ -31,7 +31,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 **Plans**: 1 plan
 
 Plans:
-- [ ] 01-01-PLAN.md — Remove duplicate function definitions from plot_walks.py and implement missing probs()/symmetric_coin() in Quantum_Coin.py
+- [x] 01-01-PLAN.md — Remove duplicate function definitions from plot_walks.py and implement missing probs()/symmetric_coin() in Quantum_Coin.py
 
 ### Phase 2: Package Skeleton and Infrastructure
 **Goal**: An installable `qrw` package skeleton exists with path infrastructure in place, so every subsequent module migration can use correct absolute imports and output paths from the start
@@ -86,7 +86,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Pre-Restructuring Audit | 0/1 | Not started | - |
+| 1. Pre-Restructuring Audit | 1/1 | Complete | 2026-03-02 |
 | 2. Package Skeleton and Infrastructure | 0/TBD | Not started | - |
 | 3. Module Migration | 0/TBD | Not started | - |
 | 4. Output Directory and Gnuplot Pipeline | 0/TBD | Not started | - |

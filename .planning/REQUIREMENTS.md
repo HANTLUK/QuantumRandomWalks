@@ -9,9 +9,9 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 
 ### Pre-Restructuring Cleanup
 
-- [ ] **CLEAN-01**: Duplicate `plot_probs` definitions in `plot_walks.py` resolved to single canonical definition
-- [ ] **CLEAN-02**: Duplicate `plot_entropies` definitions in `plot_walks.py` resolved to single canonical definition
-- [ ] **CLEAN-03**: Broken `Quantum_Coin.py` undefined references (`symmetric_coin`, `probs`) diagnosed and fixed or documented as excluded
+- [x] **CLEAN-01**: Duplicate `plot_probs` definitions in `plot_walks.py` resolved to single canonical definition
+- [x] **CLEAN-02**: Duplicate `plot_entropies` definitions in `plot_walks.py` resolved to single canonical definition
+- [x] **CLEAN-03**: Broken `Quantum_Coin.py` undefined references (`symmetric_coin`, `probs`) diagnosed and fixed or documented as excluded
 
 ### Package Infrastructure
 
@@ -87,9 +87,9 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| CLEAN-01 | Phase 1 | Pending |
-| CLEAN-02 | Phase 1 | Pending |
-| CLEAN-03 | Phase 1 | Pending |
+| CLEAN-01 | Phase 1 | Complete (2026-03-02) |
+| CLEAN-02 | Phase 1 | Complete (2026-03-02) |
+| CLEAN-03 | Phase 1 | Complete (2026-03-02) |
 | PKG-01 | Phase 2 | Pending |
 | PKG-02 | Phase 2 | Pending |
 | PKG-03 | Phase 2 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-02 after initial definition*
+*Last updated: 2026-03-02 after 01-01 plan completion (CLEAN-01, CLEAN-02, CLEAN-03 marked complete)*
