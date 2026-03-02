@@ -15,10 +15,10 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 
 ### Package Infrastructure
 
-- [ ] **PKG-01**: `pyproject.toml` with hatchling build backend and all dependencies (numpy, scipy, qiskit, matplotlib) listed
-- [ ] **PKG-02**: `qrw/` package directory with `__init__.py` files for all subpackages
-- [ ] **PKG-03**: Package installable locally via `pip install -e .`
-- [ ] **PKG-04**: Central path module (`qrw/_paths.py`) anchoring all output paths to project root via pathlib
+- [x] **PKG-01**: `pyproject.toml` with hatchling build backend and all dependencies (numpy, scipy, qiskit, matplotlib) listed
+- [x] **PKG-02**: `qrw/` package directory with `__init__.py` files for all subpackages
+- [x] **PKG-03**: Package installable locally via `pip install -e .`
+- [x] **PKG-04**: Central path module (`qrw/_paths.py`) anchoring all output paths to project root via pathlib
 
 ### Module Migration
 
@@ -90,10 +90,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | CLEAN-01 | Phase 1 | Complete (2026-03-02) |
 | CLEAN-02 | Phase 1 | Complete (2026-03-02) |
 | CLEAN-03 | Phase 1 | Complete (2026-03-02) |
-| PKG-01 | Phase 2 | Pending |
-| PKG-02 | Phase 2 | Pending |
-| PKG-03 | Phase 2 | Pending |
-| PKG-04 | Phase 2 | Pending |
+| PKG-01 | Phase 2 | Complete (2026-03-02) |
+| PKG-02 | Phase 2 | Complete (2026-03-02) |
+| PKG-03 | Phase 2 | Complete (2026-03-02) |
+| PKG-04 | Phase 2 | Complete (2026-03-02) |
 | MIG-01 | Phase 3 | Pending |
 | MIG-02 | Phase 3 | Pending |
 | MIG-03 | Phase 3 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-02 after 01-01 plan completion (CLEAN-01, CLEAN-02, CLEAN-03 marked complete)*
+*Last updated: 2026-03-02 after 02-01 plan completion (PKG-01, PKG-02, PKG-03, PKG-04 marked complete)*
