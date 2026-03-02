@@ -14,7 +14,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 
 - [x] **Phase 1: Pre-Restructuring Audit** - Resolve duplicate functions and broken references before any file moves
 - [x] **Phase 2: Package Skeleton and Infrastructure** - Create installable `qrw/` package with path infrastructure
-- [ ] **Phase 3: Module Migration** - Migrate all Python modules into `qrw/` subpackages in dependency order
+- [x] **Phase 3: Module Migration** - Migrate all Python modules into `qrw/` subpackages in dependency order
 - [ ] **Phase 4: Output Directory and Gnuplot Pipeline** - Consolidate output dirs and migrate gnuplot pipeline as atomic unit
 - [ ] **Phase 5: Documentation, Type Hints, and Polish** - Add docstrings, type hints, README, LICENSE, and CITATION.cff
 
@@ -63,7 +63,7 @@ Plans:
 - [x] 03-01-PLAN.md — Migrate core layer (parametrization_walks.py, simulation_walks.py) and rewrite Makefile to explicit targets
 - [x] 03-02-PLAN.md — Migrate analytics layer (closed_form.py, limit_theorem.py) and split limiting_distribution.py into math/plotting halves
 - [x] 03-03-PLAN.md — Migrate plotting layer (plot_walks.py, plot_parameters.py)
-- [ ] 03-04-PLAN.md — Migrate animation + coin layer (animation_walks.py, Quantum_Coin.py, symmetry_walk.py) and verify MIG-11 import compliance
+- [x] 03-04-PLAN.md — Migrate animation + coin layer (animation_walks.py, Quantum_Coin.py, symmetry_walk.py) and verify MIG-11 import compliance
 
 ### Phase 4: Output Directory and Gnuplot Pipeline
 **Goal**: All outputs land in `output/data/`, `output/figures/`, and `output/animations/`; gnuplot scripts and `plot_names.sh` live in `scripts/`; and `make plot_all` produces identical figures in the new locations
@@ -97,6 +97,6 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 |-------|----------------|--------|-----------|
 | 1. Pre-Restructuring Audit | 1/1 | Complete | 2026-03-02 |
 | 2. Package Skeleton and Infrastructure | 1/1 | Complete | 2026-03-02 |
-| 3. Module Migration | 3/4 | In progress | - |
+| 3. Module Migration | 4/4 | Complete | 2026-03-02 |
 | 4. Output Directory and Gnuplot Pipeline | 0/TBD | Not started | - |
 | 5. Documentation, Type Hints, and Polish | 0/TBD | Not started | - |
