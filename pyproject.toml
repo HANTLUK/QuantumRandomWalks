@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "qrw"
+version = "0.1.0"
+description = "Quantum and classical random walks companion code for arXiv:2507.23524"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+    {name = "Lukas Hantzko"},
+    {name = "Lennart Binkowski"},
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+keywords = ["quantum walk", "random walk", "quantum computing", "qiskit"]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.7",
+    "qiskit>=1.0",
+    "matplotlib>=3.5",
+]
+
+[project.urls]
+Paper = "https://arxiv.org/abs/2507.23524"
