@@ -65,38 +65,6 @@ def tab_variance_classical(corrs: list, bias: float = 0.5, time: int = 20, name:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(np.sqrt((1+corr)/(1-corr))*np.sqrt(t)) for corr in corrs])+"\n")
 
-def plot_probs(t: int = 10, val: int = 1, theta: float = 0.1*np.pi, name: str = ""):
-    fig = plt.figure()
-    ax = fig.add_subplot(projection="3d")
-    thgamma = np.linspace(0,0.25*np.pi,100)
-    phi = np.linspace(0,0.5*np.pi,100)
-    TH,PHI = np.meshgrid(thgamma,phi)
-    ax.set_xlabel("phi")
-    ax.set_ylabel("th")
-    ax.set_zlabel("prob")
-    ax.set_ylim([0,0.25*np.pi])
-    ax.set_xlim([0,0.5*np.pi])
-    prob = np.array([[np.cos(theta)**(-2*(t-1))*LT.probs_a_new_type(PW.unitary_theta(theta),PW.psi_param(thgamma,phi),t)[val] for thgamma,phi in zip(thgammas,phis)] for thgammas,phis in zip(TH,PHI)])
-    ax.scatter(PHI,TH,prob)
-    plt.savefig(f"Plots/plot_probs_{name}.png",dpi=150)
-
-def plot_entropies(t: int = 10, theta: float = 0.1*np.pi, name: str = ""):
-    fig = plt.figure()
-    ax = fig.add_subplot(projection="3d")
-    thgamma = np.linspace(0,0.25*np.pi,100)
-    phi = np.linspace(0,0.5*np.pi,100)
-    TH,PHI = np.meshgrid(thgamma,phi)
-    ax.set_xlabel("phi")
-    ax.set_ylabel("th")
-    ax.set_zlabel("entropy")
-    ax.set_ylim([0,0.25*np.pi])
-    ax.set_xlim([0,0.5*np.pi])
-    def entropy(probs):
-        probs = probs[probs > 0]
-        return - np.sum(np.log(probs)*np.array(probs))
-    entropies = np.array([[entropy(LT.probs_a_new_type(PW.unitary_theta(theta),PW.psi_param(thgamma,phi),t)) for thgamma,phi in zip(thgammas,phis)] for thgammas,phis in zip(TH,PHI)])
-    ax.scatter(PHI,TH,entropies)
-    plt.savefig(f"Plots/plot_entropies_{name}.png",dpi=150)
 
 def plot_probs(t: int = 10, val: int = 1, theta: float = 0.1*np.pi, name: str = ""):
     fig = plt.figure()
@@ -112,6 +80,7 @@ def plot_probs(t: int = 10, val: int = 1, theta: float = 0.1*np.pi, name: str = 
     prob = np.array([[np.cos(theta)**(-2*(t-1))*LT.probs_a_new_type(PW.unitary_theta(theta),PW.psi_param(thgamma,phi),t)[val] for thgamma,phi in zip(thgammas,phis)] for thgammas,phis in zip(TH,PHI)])
     ax.scatter(PHI,TH,prob)
     plt.savefig(f"Plots/plot_probs_{name}.png",dpi=150)
+
 
 def plot_entropies(t: int = 10, theta: float = 0.1*np.pi, name: str = ""):
     fig = plt.figure()
