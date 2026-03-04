@@ -1,5 +1,7 @@
 import numpy as np
+import numpy.typing as npt
 import copy
+from typing import Any
 
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
@@ -9,13 +11,26 @@ import qrw.core.simulation as SW
 import qrw.analytics.limiting_distribution as LD
 from qrw._paths import ANIMATIONS_DIR
 
-def animation_walk(walk_output, name: str = ""):
+
+def animation_walk(walk_output: dict[str, Any], name: str = "") -> None:
     """
-    Animation of the walk
-    Args:
-        walk_output: dict from simulation of the walk
-    Returns:
-        None
+    Create and save an animated bar-chart GIF of a walk's probability evolution.
+
+    Reads the probability snapshots from the simulation output dictionary and
+    renders a frame-by-frame bar chart animation saved as a GIF.
+
+    Parameters
+    ----------
+    walk_output : dict[str, Any]
+        Dictionary returned by a simulation function (e.g.
+        ``simulation_walk``), expected to contain the key ``"probs"`` mapping
+        to a list of probability arrays at each time step.
+    name : str, optional
+        Base filename (without extension) for the output GIF, by default "".
+
+    Returns
+    -------
+    None
     """
     prob_list = walk_output["probs"]
     n = max([prob.shape[0] for prob in prob_list])
@@ -28,12 +43,14 @@ def animation_walk(walk_output, name: str = ""):
     bars = copy.copy(ax.bar(x, [0] * len(x), alpha=0.7))
 
     def init():
+        """Reset all bar heights to zero for the initial animation frame."""
         for bar in bars:
             bar.set_height(0)
         for rectangle in bars.patches:
             yield rectangle
 
-    def update(frame):
+    def update(frame: int):
+        """Set bar heights to the probability distribution at the given frame."""
         prob = prob_list[frame]
         for bar, height in zip(bars, prob):
             bar.set_height(height)
