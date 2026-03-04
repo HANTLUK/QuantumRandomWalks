@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper below."
+title: "QRW -- Quantum Random Walks"
+version: "0.1.0"
+date-released: "2025-07-30"
+# TODO: add GitHub repository URL
+authors:
+  - family-names: "Hantzko"
+    given-names: "Lukas"
+  - family-names: "Binkowski"
+    given-names: "Lennart"
+license: MIT
+preferred-citation:
+  type: article
+  authors:
+    - family-names: "Hantzko"
+      given-names: "Lukas"
+    - family-names: "Binkowski"
+      given-names: "Lennart"
+  title: "Classification of coined quantum walks on the line and comparison to correlated classical random walks"
+  year: 2025
+  journal: "arXiv"
+  url: "https://arxiv.org/abs/2507.23524"
