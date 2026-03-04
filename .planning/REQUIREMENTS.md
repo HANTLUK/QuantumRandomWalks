@@ -39,10 +39,10 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 - [x] **DIR-01**: Output directories consolidated to `output/data/` (from `Tabs/`)
 - [x] **DIR-02**: Output directories consolidated to `output/figures/` (from `Figures/`)
 - [x] **DIR-03**: Output directories consolidated to `output/animations/` (from current animation output)
-- [ ] **DIR-04**: Gnuplot scripts moved to `scripts/` directory
-- [ ] **DIR-05**: `plot_names.sh` moved to `scripts/` directory
-- [ ] **DIR-06**: Gnuplot scripts updated with new input/output paths
-- [ ] **DIR-07**: Makefile updated for new directory structure — `make plot_all` produces identical outputs
+- [x] **DIR-04**: Gnuplot scripts moved to `scripts/` directory
+- [x] **DIR-05**: `plot_names.sh` moved to `scripts/` directory
+- [x] **DIR-06**: Gnuplot scripts updated with new input/output paths
+- [x] **DIR-07**: Makefile updated for new directory structure — `make plot_all` produces identical outputs
 
 ### Documentation
 
@@ -108,10 +108,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DIR-01 | Phase 4 | Complete (2026-03-04) |
 | DIR-02 | Phase 4 | Complete (2026-03-04) |
 | DIR-03 | Phase 4 | Complete (2026-03-04) |
-| DIR-04 | Phase 4 | Pending |
-| DIR-05 | Phase 4 | Pending |
-| DIR-06 | Phase 4 | Pending |
-| DIR-07 | Phase 4 | Pending |
+| DIR-04 | Phase 4 | Complete (2026-03-04) |
+| DIR-05 | Phase 4 | Complete (2026-03-04) |
+| DIR-06 | Phase 4 | Complete (2026-03-04) |
+| DIR-07 | Phase 4 | Complete (2026-03-04) |
 | DOC-01 | Phase 5 | Pending |
 | DOC-02 | Phase 5 | Pending |
 | DOC-03 | Phase 5 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-04 after 04-01 plan completion (DIR-01, DIR-02, DIR-03 marked complete)*
+*Last updated: 2026-03-04 after 04-02 plan completion (DIR-04, DIR-05, DIR-06, DIR-07 marked complete; Phase 4 fully done)*

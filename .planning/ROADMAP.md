@@ -15,7 +15,7 @@ Decimal phases appear between their surrounding integers in numeric order.
 - [x] **Phase 1: Pre-Restructuring Audit** - Resolve duplicate functions and broken references before any file moves
 - [x] **Phase 2: Package Skeleton and Infrastructure** - Create installable `qrw/` package with path infrastructure
 - [x] **Phase 3: Module Migration** - Migrate all Python modules into `qrw/` subpackages in dependency order
-- [ ] **Phase 4: Output Directory and Gnuplot Pipeline** - Consolidate output dirs and migrate gnuplot pipeline as atomic unit
+- [x] **Phase 4: Output Directory and Gnuplot Pipeline** - Consolidate output dirs and migrate gnuplot pipeline as atomic unit
 - [ ] **Phase 5: Documentation, Type Hints, and Polish** - Add docstrings, type hints, README, LICENSE, and CITATION.cff
 
 ## Phase Details
@@ -78,7 +78,7 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md -- Update Python path constants (TABS_DIR -> DATA_DIR), migrate all output files to output/ subdirectories via git mv
-- [ ] 04-02-PLAN.md -- Migrate gnuplot scripts and plot_names.sh to scripts/, update all paths
+- [x] 04-02-PLAN.md -- Migrate gnuplot scripts and plot_names.sh to scripts/, update all paths
 
 ### Phase 5: Documentation, Type Hints, and Polish
 **Goal**: Every public function has a NumPy-style docstring and type hints; the README enables any paper reader to install the package and reproduce every figure; and the repository has a LICENSE and CITATION.cff
@@ -102,5 +102,5 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 1. Pre-Restructuring Audit | 1/1 | Complete | 2026-03-02 |
 | 2. Package Skeleton and Infrastructure | 1/1 | Complete | 2026-03-02 |
 | 3. Module Migration | 4/4 | Complete | 2026-03-02 |
-| 4. Output Directory and Gnuplot Pipeline | 1/2 | In progress | - |
+| 4. Output Directory and Gnuplot Pipeline | 2/2 | Complete | 2026-03-04 |
 | 5. Documentation, Type Hints, and Polish | 0/TBD | Not started | - |

@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-04T13:45:25Z"
+last_updated: "2026-03-04T13:51:23Z"
 progress:
   total_phases: 5
-  completed_phases: 3
+  completed_phases: 4
   total_plans: 8
-  completed_plans: 7
+  completed_plans: 8
 ---
 
 # Project State
@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-01)
 
 **Core value:** The restructured code must reproduce every figure and animation from the paper identically — no behavioral changes, only structural and documentation improvements.
-**Current focus:** Phase 4 — Output Directory and Gnuplot Pipeline
+**Current focus:** Phase 4 complete — ready for Phase 5
 
 ## Current Position
 
-Phase: 4 of 5 (Output Directory and Gnuplot Pipeline) — IN PROGRESS
-Plan: 1 of 2 in current phase — COMPLETE
-Status: Plan 04-01 complete — TABS_DIR renamed to DATA_DIR; all output files migrated to output/{data,figures,plots,animations}/; legacy directories removed; .dat filenames cleaned
-Last activity: 2026-03-04 — Python path constants updated, 68 output files moved via git mv, 4 legacy dirs removed
+Phase: 4 of 5 (Output Directory and Gnuplot Pipeline) — COMPLETE
+Plan: 2 of 2 in current phase — COMPLETE
+Status: Plan 04-02 complete — gnuplot scripts migrated to scripts/ with updated paths; postprocess.py replaces plot_names.sh; Makefile rewired for new pipeline
+Last activity: 2026-03-04 — Gnuplot pipeline migration, postprocess.py creation, Makefile rewrite
 
-Progress: [███████░░░] 70%
+Progress: [████████░░] 80%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 7 (Phase 4 plan 1 complete)
+- Total plans completed: 8 (Phase 4 complete)
 - Average duration: 4 min
-- Total execution time: 0.15 hours
+- Total execution time: 0.18 hours
 
 **By Phase:**
 
@@ -43,10 +43,10 @@ Progress: [███████░░░] 70%
 | 01-pre-restructuring-audit | 1 | 2 min | 2 min |
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
-| 04-output-directory-and-gnuplot-pipeline | 1 of 2 | 3 min | 3 min |
+| 04-output-directory-and-gnuplot-pipeline | 2 of 2 | 5 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-01 (5 min), 03-02 (3 min), 03-03 (5 min), 03-04 (8 min), 04-01 (3 min)
+- Last 5 plans: 03-02 (3 min), 03-03 (5 min), 03-04 (8 min), 04-01 (3 min), 04-02 (2 min)
 - Trend: Consistent fast execution
 
 *Updated after each plan completion*
@@ -91,6 +91,10 @@ Recent decisions affecting current work:
 - [04-01]: All output paths consolidated under output/ with four subdirectories: data, figures, plots, animations
 - [04-01]: Trailing underscores removed from .dat filenames (e.g., Correlated_Variance_.dat -> Correlated_Variance.dat)
 - [04-01]: name parameter removed from tab_variance_quantum() and tab_variance_classical() -- only ever called with empty string
+- [04-02]: gnuplot scripts renamed to drop gnuplot_ prefix -- scripts/ directory provides namespace
+- [04-02]: postprocess.py is standalone script (not in qrw package) -- build tool, not library code
+- [04-02]: postprocess.py uses Path(__file__).resolve().parent.parent for project root anchoring
+- [04-02]: make clean wipes output/figures/ only -- preserves data, plots, and animations
 
 ### Pending Todos
 
@@ -98,12 +102,11 @@ None.
 
 ### Blockers/Concerns
 
-- Gnuplot pipeline is a four-point integration (Python → .dat → gnuplot → .tex/.pdf → LaTeX) — must migrate atomically in Phase 4
 - Qiskit `.data` attribute stability across versions — smoke test still needed (deferred from Phase 2, not yet addressed in Phase 3)
 - Future installs in network-isolated environments need `pip install editables` before `pip install -e . --no-build-isolation`
 
 ## Session Continuity
 
-Last session: 2026-03-04T13:45:25Z
-Stopped at: Completed 04-01-PLAN.md — Python path constants updated, all output files migrated to output/ subdirectories
-Resume file: .planning/phases/04-output-directory-and-gnuplot-pipeline/04-01-SUMMARY.md
+Last session: 2026-03-04T13:51:23Z
+Stopped at: Completed 04-02-PLAN.md — Phase 4 complete; gnuplot scripts migrated to scripts/, postprocess.py created, Makefile rewired
+Resume file: .planning/phases/04-output-directory-and-gnuplot-pipeline/04-02-SUMMARY.md
