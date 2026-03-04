@@ -52,10 +52,10 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 - [x] **DOC-04**: README figure-to-paper mapping table with exact Makefile targets
 - [x] **DOC-05**: `LICENSE` file (MIT or Apache 2.0)
 - [x] **DOC-06**: `CITATION.cff` file for GitHub "Cite this repository" button
-- [ ] **DOC-07**: `__all__` exports in all submodule `__init__.py` files
+- [x] **DOC-07**: `__all__` exports in all submodule `__init__.py` files
 - [x] **DOC-08**: Inline `Notes` sections in docstrings with paper equation references (e.g., "Implements Eq. 3.7")
-- [ ] **DOC-09**: Module-level docstrings in `__init__.py` files explaining physical meaning of each submodule
-- [ ] **DOC-10**: Makefile `help` target listing available targets and their outputs
+- [x] **DOC-09**: Module-level docstrings in `__init__.py` files explaining physical meaning of each submodule
+- [x] **DOC-10**: Makefile `help` target listing available targets and their outputs
 
 ## v2 Requirements
 
@@ -118,10 +118,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DOC-04 | Phase 5 | Complete (2026-03-04) |
 | DOC-05 | Phase 5 | Complete (2026-03-04) |
 | DOC-06 | Phase 5 | Complete (2026-03-04) |
-| DOC-07 | Phase 5 | Pending |
+| DOC-07 | Phase 5 | Complete (2026-03-04) |
 | DOC-08 | Phase 5 | Complete (2026-03-04) |
-| DOC-09 | Phase 5 | Pending |
-| DOC-10 | Phase 5 | Pending |
+| DOC-09 | Phase 5 | Complete (2026-03-04) |
+| DOC-10 | Phase 5 | Complete (2026-03-04) |
 
 **Coverage:**
 - v1 requirements: 35 total
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-04 after 05-02 plan completion (DOC-01, DOC-02, DOC-08 marked complete)*
+*Last updated: 2026-03-04 after 05-04 plan completion (all v1 requirements complete)*

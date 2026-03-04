@@ -2,13 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: in_progress
-last_updated: "2026-03-04T14:46:52Z"
+status: complete
+last_updated: "2026-03-04T14:55:23Z"
 progress:
   total_phases: 5
-  completed_phases: 4
+  completed_phases: 5
   total_plans: 12
-  completed_plans: 11
+  completed_plans: 12
 ---
 
 # Project State
@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-01)
 
 **Core value:** The restructured code must reproduce every figure and animation from the paper identically — no behavioral changes, only structural and documentation improvements.
-**Current focus:** Phase 5 in progress — documentation, type hints, and polish
+**Current focus:** All phases complete -- project restructuring finished
 
 ## Current Position
 
-Phase: 5 of 5 (Documentation, Type Hints, and Polish) — IN PROGRESS
-Plan: 3 of 4 in current phase — COMPLETE (05-01, 05-02, 05-03 done; 05-04 remaining)
-Status: Plan 05-02 complete — NumPy docstrings and NDArray type hints added to all 20 plotting/animation/coin functions
-Last activity: 2026-03-04 — Output layer documentation (plotting, animation, coin)
+Phase: 5 of 5 (Documentation, Type Hints, and Polish) — COMPLETE
+Plan: 4 of 4 in current phase — COMPLETE (all plans done)
+Status: Plan 05-04 complete — Module docstrings, __all__ exports, mypy strict mode, Makefile help target
+Last activity: 2026-03-04 — Package metadata and type validation
 
-Progress: [█████████░] 92%
+Progress: [██████████] 100%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 11 (Phase 5, Plan 2 complete)
+- Total plans completed: 12 (all phases complete)
 - Average duration: 4 min
-- Total execution time: 0.36 hours
+- Total execution time: 0.43 hours
 
 **By Phase:**
 
@@ -44,10 +44,10 @@ Progress: [█████████░] 92%
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
 | 04-output-directory-and-gnuplot-pipeline | 2 of 2 | 5 min | 3 min |
-| 05-documentation-type-hints-and-polish | 3 of 4 | 11 min | 4 min |
+| 05-documentation-type-hints-and-polish | 4 of 4 | 15 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 04-01 (3 min), 04-02 (2 min), 05-03 (2 min), 05-01 (4 min), 05-02 (5 min)
+- Last 5 plans: 04-02 (2 min), 05-03 (2 min), 05-01 (4 min), 05-02 (5 min), 05-04 (4 min)
 - Trend: Consistent fast execution
 
 *Updated after each plan completion*
@@ -107,6 +107,10 @@ Recent decisions affecting current work:
 - [05-02]: coin/correlation.py uses np.complexfloating for state/unitary types, np.float64 for probability outputs
 - [05-02]: coin/symmetry.py parameters() returns list[list] with docstring documenting structure (not generic tuple type)
 - [05-02]: Inner functions (entropy, init, update) receive brief docstrings and type hints per user decision
+- [05-04]: float() wrapping for scalar numpy returns to satisfy mypy no-any-return
+- [05-04]: .astype(complex) cast for classical walk matrices passed to simulation_walk expecting complexfloating
+- [05-04]: Generator[Rectangle, None, None] return type for animation init/update inner functions
+- [05-04]: Tuple instead of list for set_ylim calls to match matplotlib type stubs
 
 ### Pending Todos
 
@@ -119,6 +123,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-04T14:46:52Z
-Stopped at: Completed 05-02-PLAN.md — NumPy docstrings and NDArray type hints for all plotting/animation/coin functions
-Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-02-SUMMARY.md
+Last session: 2026-03-04T14:55:23Z
+Stopped at: Completed 05-04-PLAN.md — All phases complete. Project restructuring finished.
+Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-04-SUMMARY.md
