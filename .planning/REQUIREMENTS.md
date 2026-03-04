@@ -46,14 +46,14 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 
 ### Documentation
 
-- [ ] **DOC-01**: NumPy-style docstrings on all public functions with Parameters, Returns, Notes sections
-- [ ] **DOC-02**: Type hints completed on all function signatures
+- [x] **DOC-01**: NumPy-style docstrings on all public functions with Parameters, Returns, Notes sections
+- [x] **DOC-02**: Type hints completed on all function signatures
 - [x] **DOC-03**: README with paper citation (arXiv:2507.23524), math context, install command, and file guide
 - [x] **DOC-04**: README figure-to-paper mapping table with exact Makefile targets
 - [x] **DOC-05**: `LICENSE` file (MIT or Apache 2.0)
 - [x] **DOC-06**: `CITATION.cff` file for GitHub "Cite this repository" button
 - [ ] **DOC-07**: `__all__` exports in all submodule `__init__.py` files
-- [ ] **DOC-08**: Inline `Notes` sections in docstrings with paper equation references (e.g., "Implements Eq. 3.7")
+- [x] **DOC-08**: Inline `Notes` sections in docstrings with paper equation references (e.g., "Implements Eq. 3.7")
 - [ ] **DOC-09**: Module-level docstrings in `__init__.py` files explaining physical meaning of each submodule
 - [ ] **DOC-10**: Makefile `help` target listing available targets and their outputs
 
@@ -112,14 +112,14 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DIR-05 | Phase 4 | Complete (2026-03-04) |
 | DIR-06 | Phase 4 | Complete (2026-03-04) |
 | DIR-07 | Phase 4 | Complete (2026-03-04) |
-| DOC-01 | Phase 5 | Pending |
-| DOC-02 | Phase 5 | Pending |
+| DOC-01 | Phase 5 | Complete (2026-03-04) |
+| DOC-02 | Phase 5 | Complete (2026-03-04) |
 | DOC-03 | Phase 5 | Complete (2026-03-04) |
 | DOC-04 | Phase 5 | Complete (2026-03-04) |
 | DOC-05 | Phase 5 | Complete (2026-03-04) |
 | DOC-06 | Phase 5 | Complete (2026-03-04) |
 | DOC-07 | Phase 5 | Pending |
-| DOC-08 | Phase 5 | Pending |
+| DOC-08 | Phase 5 | Complete (2026-03-04) |
 | DOC-09 | Phase 5 | Pending |
 | DOC-10 | Phase 5 | Pending |
 
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-04 after 05-03 plan completion (DOC-03, DOC-04, DOC-05, DOC-06 marked complete)*
+*Last updated: 2026-03-04 after 05-02 plan completion (DOC-01, DOC-02, DOC-08 marked complete)*

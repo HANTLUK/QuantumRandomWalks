@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-04T14:45:13Z"
+last_updated: "2026-03-04T14:46:52Z"
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 12
-  completed_plans: 10
+  completed_plans: 11
 ---
 
 # Project State
@@ -23,18 +23,18 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 5 of 5 (Documentation, Type Hints, and Polish) — IN PROGRESS
-Plan: 1 of 4 in current phase — COMPLETE (05-01, 05-03 done; 05-02, 05-04 remaining)
-Status: Plan 05-01 complete — NumPy docstrings and npt.NDArray type hints added to all 29 core/analytics functions
-Last activity: 2026-03-04 — Core and analytics layer documentation
+Plan: 3 of 4 in current phase — COMPLETE (05-01, 05-02, 05-03 done; 05-04 remaining)
+Status: Plan 05-02 complete — NumPy docstrings and NDArray type hints added to all 20 plotting/animation/coin functions
+Last activity: 2026-03-04 — Output layer documentation (plotting, animation, coin)
 
-Progress: [█████████░] 90%
+Progress: [█████████░] 92%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 10 (Phase 5, Plan 1 complete)
+- Total plans completed: 11 (Phase 5, Plan 2 complete)
 - Average duration: 4 min
-- Total execution time: 0.28 hours
+- Total execution time: 0.36 hours
 
 **By Phase:**
 
@@ -44,10 +44,10 @@ Progress: [█████████░] 90%
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
 | 04-output-directory-and-gnuplot-pipeline | 2 of 2 | 5 min | 3 min |
-| 05-documentation-type-hints-and-polish | 2 of 4 | 6 min | 3 min |
+| 05-documentation-type-hints-and-polish | 3 of 4 | 11 min | 4 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-04 (8 min), 04-01 (3 min), 04-02 (2 min), 05-03 (2 min), 05-01 (4 min)
+- Last 5 plans: 04-01 (3 min), 04-02 (2 min), 05-03 (2 min), 05-01 (4 min), 05-02 (5 min)
 - Trend: Consistent fast execution
 
 *Updated after each plan completion*
@@ -103,6 +103,10 @@ Recent decisions affecting current work:
 - [05-01]: NDArray[np.complexfloating] for unitary matrices and state vectors, NDArray[np.float64] for classical matrices and probability arrays
 - [05-01]: corrected_closed_form parameter t typed as int (was float, used in range())
 - [05-01]: Inner helper state_probs inside simulation_walk also gets full docstring and types
+- [05-02]: corrs:float bug in plot_variance_classical fixed to npt.NDArray[np.float64] (was scalar annotation on iterable parameter)
+- [05-02]: coin/correlation.py uses np.complexfloating for state/unitary types, np.float64 for probability outputs
+- [05-02]: coin/symmetry.py parameters() returns list[list] with docstring documenting structure (not generic tuple type)
+- [05-02]: Inner functions (entropy, init, update) receive brief docstrings and type hints per user decision
 
 ### Pending Todos
 
@@ -115,6 +119,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-04T14:45:13Z
-Stopped at: Completed 05-01-PLAN.md — NumPy docstrings and npt.NDArray type hints for all core/analytics functions
-Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-01-SUMMARY.md
+Last session: 2026-03-04T14:46:52Z
+Stopped at: Completed 05-02-PLAN.md — NumPy docstrings and NDArray type hints for all plotting/animation/coin functions
+Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-02-SUMMARY.md
