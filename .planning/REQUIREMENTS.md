@@ -48,10 +48,10 @@ Requirements for the complete restructuring. Each maps to roadmap phases.
 
 - [ ] **DOC-01**: NumPy-style docstrings on all public functions with Parameters, Returns, Notes sections
 - [ ] **DOC-02**: Type hints completed on all function signatures
-- [ ] **DOC-03**: README with paper citation (arXiv:2507.23524), math context, install command, and file guide
-- [ ] **DOC-04**: README figure-to-paper mapping table with exact Makefile targets
-- [ ] **DOC-05**: `LICENSE` file (MIT or Apache 2.0)
-- [ ] **DOC-06**: `CITATION.cff` file for GitHub "Cite this repository" button
+- [x] **DOC-03**: README with paper citation (arXiv:2507.23524), math context, install command, and file guide
+- [x] **DOC-04**: README figure-to-paper mapping table with exact Makefile targets
+- [x] **DOC-05**: `LICENSE` file (MIT or Apache 2.0)
+- [x] **DOC-06**: `CITATION.cff` file for GitHub "Cite this repository" button
 - [ ] **DOC-07**: `__all__` exports in all submodule `__init__.py` files
 - [ ] **DOC-08**: Inline `Notes` sections in docstrings with paper equation references (e.g., "Implements Eq. 3.7")
 - [ ] **DOC-09**: Module-level docstrings in `__init__.py` files explaining physical meaning of each submodule
@@ -114,10 +114,10 @@ Which phases cover which requirements. Updated during roadmap creation.
 | DIR-07 | Phase 4 | Complete (2026-03-04) |
 | DOC-01 | Phase 5 | Pending |
 | DOC-02 | Phase 5 | Pending |
-| DOC-03 | Phase 5 | Pending |
-| DOC-04 | Phase 5 | Pending |
-| DOC-05 | Phase 5 | Pending |
-| DOC-06 | Phase 5 | Pending |
+| DOC-03 | Phase 5 | Complete (2026-03-04) |
+| DOC-04 | Phase 5 | Complete (2026-03-04) |
+| DOC-05 | Phase 5 | Complete (2026-03-04) |
+| DOC-06 | Phase 5 | Complete (2026-03-04) |
 | DOC-07 | Phase 5 | Pending |
 | DOC-08 | Phase 5 | Pending |
 | DOC-09 | Phase 5 | Pending |
@@ -130,4 +130,4 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 ---
 *Requirements defined: 2026-03-02*
-*Last updated: 2026-03-04 after 04-02 plan completion (DIR-04, DIR-05, DIR-06, DIR-07 marked complete; Phase 4 fully done)*
+*Last updated: 2026-03-04 after 05-03 plan completion (DOC-03, DOC-04, DOC-05, DOC-06 marked complete)*

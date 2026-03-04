@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-04T13:51:23Z"
+last_updated: "2026-03-04T14:43:46Z"
 progress:
   total_phases: 5
   completed_phases: 4
-  total_plans: 8
-  completed_plans: 8
+  total_plans: 12
+  completed_plans: 9
 ---
 
 # Project State
@@ -18,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-01)
 
 **Core value:** The restructured code must reproduce every figure and animation from the paper identically — no behavioral changes, only structural and documentation improvements.
-**Current focus:** Phase 4 complete — ready for Phase 5
+**Current focus:** Phase 5 in progress — documentation, type hints, and polish
 
 ## Current Position
 
-Phase: 4 of 5 (Output Directory and Gnuplot Pipeline) — COMPLETE
-Plan: 2 of 2 in current phase — COMPLETE
-Status: Plan 04-02 complete — gnuplot scripts migrated to scripts/ with updated paths; postprocess.py replaces plot_names.sh; Makefile rewired for new pipeline
-Last activity: 2026-03-04 — Gnuplot pipeline migration, postprocess.py creation, Makefile rewrite
+Phase: 5 of 5 (Documentation, Type Hints, and Polish) — IN PROGRESS
+Plan: 3 of 4 in current phase — COMPLETE
+Status: Plan 05-03 complete — LICENSE, CITATION.cff, and comprehensive README.md created
+Last activity: 2026-03-04 — README rewrite, LICENSE and CITATION.cff creation
 
-Progress: [████████░░] 80%
+Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 8 (Phase 4 complete)
+- Total plans completed: 9 (Phase 5, Plan 3 complete)
 - Average duration: 4 min
-- Total execution time: 0.18 hours
+- Total execution time: 0.21 hours
 
 **By Phase:**
 
@@ -44,9 +44,10 @@ Progress: [████████░░] 80%
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
 | 04-output-directory-and-gnuplot-pipeline | 2 of 2 | 5 min | 3 min |
+| 05-documentation-type-hints-and-polish | 1 of 4 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-02 (3 min), 03-03 (5 min), 03-04 (8 min), 04-01 (3 min), 04-02 (2 min)
+- Last 5 plans: 03-03 (5 min), 03-04 (8 min), 04-01 (3 min), 04-02 (2 min), 05-03 (2 min)
 - Trend: Consistent fast execution
 
 *Updated after each plan completion*
@@ -95,6 +96,10 @@ Recent decisions affecting current work:
 - [04-02]: postprocess.py is standalone script (not in qrw package) -- build tool, not library code
 - [04-02]: postprocess.py uses Path(__file__).resolve().parent.parent for project root anchoring
 - [04-02]: make clean wipes output/figures/ only -- preserves data, plots, and animations
+- [05-03]: Copyright year 2025 -- matches arXiv paper posting year, not current year
+- [05-03]: CITATION.cff url left as TODO comment -- actual GitHub repository URL unknown
+- [05-03]: CITATION.cff date-released 2025-07-30 -- derived from arXiv identifier 2507.xxxxx
+- [05-03]: README uses inline LaTeX ($...$ notation) in math context paragraph -- standard for GitHub-rendered Markdown
 
 ### Pending Todos
 
@@ -107,6 +112,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-04T13:51:23Z
-Stopped at: Completed 04-02-PLAN.md — Phase 4 complete; gnuplot scripts migrated to scripts/, postprocess.py created, Makefile rewired
-Resume file: .planning/phases/04-output-directory-and-gnuplot-pipeline/04-02-SUMMARY.md
+Last session: 2026-03-04T14:43:46Z
+Stopped at: Completed 05-03-PLAN.md — LICENSE, CITATION.cff, and comprehensive README.md created
+Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-03-SUMMARY.md
