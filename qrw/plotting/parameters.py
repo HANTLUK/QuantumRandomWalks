@@ -30,11 +30,12 @@ def prob(
     npt.NDArray[np.float64]
         Probability values over the parameter grid.
     """
-    return (
+    result: npt.NDArray[np.float64] = (
         np.cos(thetaW) ** 2 * np.cos(thetaS) ** 2
         + np.sin(thetaW) ** 2 * np.sin(thetaS) ** 2
         - 2 * np.cos(thetaW) * np.sin(thetaW) * np.cos(thetaS) * np.sin(thetaS) * np.cos(phi)
     )
+    return result
 
 
 def plot_parameters() -> None:

@@ -32,3 +32,14 @@ dependencies = [
 
 [project.urls]
 Paper = "https://arxiv.org/abs/2507.23524"
+
+[tool.mypy]
+python_version = "3.10"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+
+[[tool.mypy.overrides]]
+module = ["qiskit.*", "scipy.*"]
+ignore_missing_imports = true

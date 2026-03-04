@@ -1,10 +1,12 @@
 import numpy as np
 import numpy.typing as npt
 import copy
+from collections.abc import Generator
 from typing import Any
 
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
+from matplotlib.patches import Rectangle
 
 import qrw.core.parametrization as PW
 import qrw.core.simulation as SW
@@ -42,14 +44,14 @@ def animation_walk(walk_output: dict[str, Any], name: str = "") -> None:
     ax.set_ylim(0, 1)
     bars = copy.copy(ax.bar(x, [0] * len(x), alpha=0.7))
 
-    def init():
+    def init() -> Generator[Rectangle, None, None]:
         """Reset all bar heights to zero for the initial animation frame."""
         for bar in bars:
             bar.set_height(0)
         for rectangle in bars.patches:
             yield rectangle
 
-    def update(frame: int):
+    def update(frame: int) -> Generator[Rectangle, None, None]:
         """Set bar heights to the probability distribution at the given frame."""
         prob = prob_list[frame]
         for bar, height in zip(bars, prob):

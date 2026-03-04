@@ -163,8 +163,8 @@ def simulation_classically_correlated_walk(
     dict[str, Any]
         Dictionary with keys ``"states"``, ``"probs"``, ``"variance"``.
     """
-    initial_state = PW.classically_correlated_state(bias)
-    walk_matrix = PW.classically_correlated_matrix(correlation)
+    initial_state: npt.NDArray[np.complexfloating] = PW.classically_correlated_state(bias).astype(complex)
+    walk_matrix: npt.NDArray[np.complexfloating] = PW.classically_correlated_matrix(correlation).astype(complex)
     return simulation_walk(walk_matrix,initial_state,time,probs_classical,animation=animation)
 
 def simulation_walk(
@@ -257,8 +257,8 @@ def simulation_walk(
         state_list.append(state_vec)
         var_list.append(variance)
 
-    var_list = np.array(var_list)
-    return {"states":state_list,"probs":probs_list,"variance":var_list}
+    variance_array: npt.NDArray[np.float64] = np.array(var_list)
+    return {"states":state_list,"probs":probs_list,"variance":variance_array}
 
 if __name__ == "__main__":
     t = 5

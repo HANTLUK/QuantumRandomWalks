@@ -17,7 +17,7 @@ def probs(state: npt.NDArray[np.complexfloating]) -> npt.NDArray[np.float64]:
     npt.NDArray[np.float64]
         Probability vector [|alpha|^2, |beta|^2].
     """
-    return np.abs(state) ** 2
+    return np.asarray(np.abs(state) ** 2, dtype=np.float64)
 
 
 def symmetric_coin(

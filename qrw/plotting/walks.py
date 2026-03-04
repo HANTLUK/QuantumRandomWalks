@@ -25,7 +25,8 @@ def walk_variance(theta: float, time: int) -> npt.NDArray[np.float64]:
     npt.NDArray[np.float64]
         Variance array of length ``time + 1`` (including initial step).
     """
-    return SW.simulation_symmetric_quantum_walk(PW.unitary_symmetric(theta), time)["variance"]
+    result: npt.NDArray[np.float64] = SW.simulation_symmetric_quantum_walk(PW.unitary_symmetric(theta), time)["variance"]
+    return result
 
 
 # Quantum
@@ -56,7 +57,7 @@ def plot_variance_quantum(
     ax.set_ylabel("Var")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_ylim([10**(-1), time])
+    ax.set_ylim((10**(-1), time))
     t = np.arange(1, time + 1, 1)
     for angle in angles:
         variances = walk_variance(angle, time)
@@ -110,7 +111,8 @@ def correlated_variance(corr: float, bias: float, time: int) -> npt.NDArray[np.f
     npt.NDArray[np.float64]
         Variance array of length ``time + 1`` (including initial step).
     """
-    return SW.simulation_classically_correlated_walk(corr, bias, time)["variance"]
+    result: npt.NDArray[np.float64] = SW.simulation_classically_correlated_walk(corr, bias, time)["variance"]
+    return result
 
 
 # Classical
@@ -143,7 +145,7 @@ def plot_variance_classical(
     ax.set_ylabel("Var")
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_ylim([10**(-1), time])
+    ax.set_ylim((10**(-1), time))
     t = np.arange(1, time + 1, 1)
     for corr in corrs:
         variances = correlated_variance(corr, bias, time)
@@ -257,7 +259,7 @@ def plot_entropies(t: int = 10, theta: float = 0.1 * np.pi, name: str = "") -> N
     def entropy(probs: npt.NDArray[np.float64]) -> float:
         """Compute Shannon entropy of a probability vector, ignoring zero entries."""
         probs = probs[probs > 0]
-        return -np.sum(np.log(probs) * np.array(probs))
+        return float(-np.sum(np.log(probs) * np.array(probs)))
 
     entropies = np.array([[entropy(LT.probs_a_new_type(PW.unitary_theta(theta), PW.psi_param(thgamma, phi), t)) for thgamma, phi in zip(thgammas, phis)] for thgammas, phis in zip(TH, PHI)])
     ax.scatter(PHI, TH, entropies)

@@ -46,7 +46,7 @@ def lambda_parameter(
     """
     a,b,c,d = unitary.reshape(4).tolist()
     alpha,beta = psi.tolist()
-    return np.real(np.abs(a)**2 - np.abs(b)**2 + (alpha*a*np.conj(b*beta) + np.conj(a*alpha)*b*beta)/np.abs(a)**2)
+    return float(np.real(np.abs(a)**2 - np.abs(b)**2 + (alpha*a*np.conj(b*beta) + np.conj(a*alpha)*b*beta)/np.abs(a)**2))
 
 def lambda_parameter_coord(
     theta: float, phi: float, xi: float,
@@ -67,7 +67,7 @@ def lambda_parameter_coord(
     float
         Real-valued lambda parameter.
     """
-    return np.cos(phi)**2 - np.sin(phi)**2 + 2*np.tan(theta)*np.cos(phi)*np.sin(phi)*np.cos(xi)
+    return float(np.cos(phi)**2 - np.sin(phi)**2 + 2*np.tan(theta)*np.cos(phi)*np.sin(phi)*np.cos(xi))
 
 def limit_distr_quantum(
     unitary: npt.NDArray[np.complexfloating],
