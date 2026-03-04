@@ -1,4 +1,5 @@
 import numpy as np
+import numpy.typing as npt
 from numpy import linalg as la
 from qiskit import quantum_info as qi
 import copy
@@ -8,25 +9,47 @@ import math
 import qrw.core.parametrization as PW
 import qrw.core.simulation as SW
 
-def kappa(gamma: int, delta: int, n: int, k: int):
-    """
-    Combinatorial Prefactor kappa from "A new type of limit theorem"
-    Args:
-        gamma, delta, n, k
-    Returns:
-        Expression
+def kappa(gamma: int, delta: int, n: int, k: int) -> int:
+    """Combinatorial prefactor kappa from the limit-theorem derivation.
+
+    Parameters
+    ----------
+    gamma : int
+        First summation index.
+    delta : int
+        Second summation index.
+    n : int
+        Total number of steps.
+    k : int
+        Position index.
+
+    Returns
+    -------
+    int
+        Product of four binomial coefficients.
     """
     return math.comb(k-1,gamma-1)*math.comb(k-1,delta-1)*math.comb(n-k-1,gamma-1)*math.comb(n-k-1,delta-1)
 
-def probs_a_new_type(unitary:np.ndarray, psi:np.ndarray, t: int):
-    """
-    Probabilities from "A new type o limit theorem"
-    Args:
-        unitary: walk matrix
-        psi: initial_state
-        t: time
-    Returns:
-        probs: probability distribution
+def probs_a_new_type(
+    unitary: npt.NDArray[np.complexfloating],
+    psi: npt.NDArray[np.complexfloating],
+    t: int,
+) -> npt.NDArray[np.float64]:
+    """Probability distribution from the limit-theorem closed form.
+
+    Parameters
+    ----------
+    unitary : NDArray[np.complexfloating]
+        2x2 unitary coin operator.
+    psi : NDArray[np.complexfloating]
+        2-element initial coin state.
+    t : int
+        Number of walk steps.
+
+    Returns
+    -------
+    NDArray[np.float64]
+        Probability array (only non-zero entries).
     """
     n = t
     a,b,c,d = unitary.reshape(4).tolist()
@@ -64,13 +87,18 @@ def probs_a_new_type(unitary:np.ndarray, psi:np.ndarray, t: int):
     probs[0] = np.real(va**(n-1)*(va*valpha+vb*vbeta+(aabcbc+acacbb)))
     return probs[probs > 0]
 
-def test_random(t):
-    """
-    Tests Probabilities for random unitary
-    Args:
-        t: time
-    Returns:
-        None
+def test_random(t: int) -> None:
+    """Compare limit-theorem probabilities against simulation for a random unitary.
+
+    Parameters
+    ----------
+    t : int
+        Number of walk steps.
+
+    Returns
+    -------
+    None
+        Results are printed to stdout.
     """
     unitary = qi.random_unitary(2).data
     unitary /= np.sqrt(la.det(unitary))

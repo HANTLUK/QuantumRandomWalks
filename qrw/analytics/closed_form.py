@@ -1,26 +1,47 @@
 import numpy as np
+import numpy.typing as npt
 from numpy import linalg as la
 from qiskit import quantum_info as qi
 import math
+from typing import Any
 
 from scipy.special import gamma
 
 import qrw.core.simulation as SW
 import qrw.core.parametrization as PW
 
-def fact(n: float):
+def fact(n: int) -> int:
+    """Factorial of a non-negative integer.
+
+    Parameters
+    ----------
+    n : int
+        Non-negative integer.
+
+    Returns
+    -------
+    int
+        ``n!``.
+    """
     return math.factorial(n)
 
-def closed_form_classical(corr: float, bias: float, t: int):
-    """
-    Calculates the closed form analog for the classical walk (Our calculation)
-    Args:
-        corr: correlation_parameter
-        bias: bias parameter
-        t: time
-    Returns:
-        probs: probabilities
-        state: amplitudes
+def closed_form_classical(corr: float, bias: float, t: int) -> dict[str, Any]:
+    """Closed-form probability distribution for the classically correlated walk.
+
+    Parameters
+    ----------
+    corr : float
+        Correlation parameter.
+    bias : float
+        Bias parameter.
+    t : int
+        Number of walk steps.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``"probs"`` (list of floats) and ``"state"``
+        (NDArray of per-site amplitudes).
     """
     alphat = []
     betat = []
@@ -47,16 +68,27 @@ def closed_form_classical(corr: float, bias: float, t: int):
     state = np.array([[beta,alpha] for alpha,beta in zip(alphat,betat)])
     return {"probs":probt,"state":state}
 
-def closed_form(unitary: np.ndarray, psi: np.ndarray, t: int):
-    """
-    Calculates the expressions from "closed-form expressions" for comparison
-    Args: 
-        unitary: unitary
-        psi: state
-        t: time
-    Returns:
-        probs: probabilities
-        state: amplitudes
+def closed_form(
+    unitary: npt.NDArray[np.complexfloating],
+    psi: npt.NDArray[np.complexfloating],
+    t: int,
+) -> dict[str, Any]:
+    """Closed-form quantum walk distribution from the literature.
+
+    Parameters
+    ----------
+    unitary : NDArray[np.complexfloating]
+        2x2 unitary coin operator.
+    psi : NDArray[np.complexfloating]
+        2-element initial coin state.
+    t : int
+        Number of walk steps.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``"probs"`` (list of floats) and ``"state"``
+        (NDArray of per-site amplitudes).
     """
     a,b,c,d = unitary.reshape(4).tolist()
     exphi12 = - d/a
@@ -88,16 +120,27 @@ def closed_form(unitary: np.ndarray, psi: np.ndarray, t: int):
     state = np.array([[alpha,beta] for alpha,beta in zip(alphat,betat)])
     return {"probs":probt,"state":state}
 
-def corrected_closed_form(unitary: np.ndarray, psi: np.ndarray, t: float):
-    """
-    Calculates the corrected closed form expression (Our Work)
-    Args:
-        unitary: unitary
-        psi: state
-        t: time
-    Returns:
-        state: final state
-        probs: probabilities
+def corrected_closed_form(
+    unitary: npt.NDArray[np.complexfloating],
+    psi: npt.NDArray[np.complexfloating],
+    t: int,
+) -> dict[str, Any]:
+    """Corrected closed-form quantum walk distribution (original derivation).
+
+    Parameters
+    ----------
+    unitary : NDArray[np.complexfloating]
+        2x2 unitary coin operator.
+    psi : NDArray[np.complexfloating]
+        2-element initial coin state.
+    t : int
+        Number of walk steps.
+
+    Returns
+    -------
+    dict[str, Any]
+        Dictionary with keys ``"probs"`` (list of floats) and ``"state"``
+        (NDArray of per-site amplitudes).
     """
     a,b,c,d = unitary.reshape(4).tolist()
     costheta = np.abs(a)
