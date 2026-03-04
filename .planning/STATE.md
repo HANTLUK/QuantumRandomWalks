@@ -3,12 +3,12 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-04T14:43:46Z"
+last_updated: "2026-03-04T14:45:13Z"
 progress:
   total_phases: 5
   completed_phases: 4
   total_plans: 12
-  completed_plans: 9
+  completed_plans: 10
 ---
 
 # Project State
@@ -23,18 +23,18 @@ See: .planning/PROJECT.md (updated 2026-03-01)
 ## Current Position
 
 Phase: 5 of 5 (Documentation, Type Hints, and Polish) — IN PROGRESS
-Plan: 3 of 4 in current phase — COMPLETE
-Status: Plan 05-03 complete — LICENSE, CITATION.cff, and comprehensive README.md created
-Last activity: 2026-03-04 — README rewrite, LICENSE and CITATION.cff creation
+Plan: 1 of 4 in current phase — COMPLETE (05-01, 05-03 done; 05-02, 05-04 remaining)
+Status: Plan 05-01 complete — NumPy docstrings and npt.NDArray type hints added to all 29 core/analytics functions
+Last activity: 2026-03-04 — Core and analytics layer documentation
 
 Progress: [█████████░] 90%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 9 (Phase 5, Plan 3 complete)
+- Total plans completed: 10 (Phase 5, Plan 1 complete)
 - Average duration: 4 min
-- Total execution time: 0.21 hours
+- Total execution time: 0.28 hours
 
 **By Phase:**
 
@@ -44,10 +44,10 @@ Progress: [█████████░] 90%
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
 | 04-output-directory-and-gnuplot-pipeline | 2 of 2 | 5 min | 3 min |
-| 05-documentation-type-hints-and-polish | 1 of 4 | 2 min | 2 min |
+| 05-documentation-type-hints-and-polish | 2 of 4 | 6 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 03-03 (5 min), 03-04 (8 min), 04-01 (3 min), 04-02 (2 min), 05-03 (2 min)
+- Last 5 plans: 03-04 (8 min), 04-01 (3 min), 04-02 (2 min), 05-03 (2 min), 05-01 (4 min)
 - Trend: Consistent fast execution
 
 *Updated after each plan completion*
@@ -100,6 +100,9 @@ Recent decisions affecting current work:
 - [05-03]: CITATION.cff url left as TODO comment -- actual GitHub repository URL unknown
 - [05-03]: CITATION.cff date-released 2025-07-30 -- derived from arXiv identifier 2507.xxxxx
 - [05-03]: README uses inline LaTeX ($...$ notation) in math context paragraph -- standard for GitHub-rendered Markdown
+- [05-01]: NDArray[np.complexfloating] for unitary matrices and state vectors, NDArray[np.float64] for classical matrices and probability arrays
+- [05-01]: corrected_closed_form parameter t typed as int (was float, used in range())
+- [05-01]: Inner helper state_probs inside simulation_walk also gets full docstring and types
 
 ### Pending Todos
 
@@ -112,6 +115,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-04T14:43:46Z
-Stopped at: Completed 05-03-PLAN.md — LICENSE, CITATION.cff, and comprehensive README.md created
-Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-03-SUMMARY.md
+Last session: 2026-03-04T14:45:13Z
+Stopped at: Completed 05-01-PLAN.md — NumPy docstrings and npt.NDArray type hints for all core/analytics functions
+Resume file: .planning/phases/05-documentation-type-hints-and-polish/05-01-SUMMARY.md

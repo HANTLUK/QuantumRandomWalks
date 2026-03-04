@@ -93,7 +93,7 @@ Plans:
 **Plans**: 4 plans
 
 Plans:
-- [ ] 05-01-PLAN.md — Docstrings and type hints for core and analytics layers (6 modules, 29 functions)
+- [x] 05-01-PLAN.md — Docstrings and type hints for core and analytics layers (6 modules, 29 functions)
 - [ ] 05-02-PLAN.md — Docstrings and type hints for plotting, animation, and coin layers (6 modules, 20 functions)
 - [x] 05-03-PLAN.md — README, LICENSE, and CITATION.cff
 - [ ] 05-04-PLAN.md — __init__.py exports and module docstrings, mypy config, Makefile help target
@@ -109,4 +109,4 @@ Phases execute in numeric order: 1 → 2 → 3 → 4 → 5
 | 2. Package Skeleton and Infrastructure | 1/1 | Complete | 2026-03-02 |
 | 3. Module Migration | 4/4 | Complete | 2026-03-02 |
 | 4. Output Directory and Gnuplot Pipeline | 2/2 | Complete | 2026-03-04 |
-| 5. Documentation, Type Hints, and Polish | 1/4 | In progress | - |
+| 5. Documentation, Type Hints, and Polish | 2/4 | In progress | - |
