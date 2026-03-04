@@ -5,7 +5,7 @@ import matplotlib.pyplot as plt
 import qrw.analytics.limit_theorem as LT
 import qrw.core.parametrization as PW
 import qrw.core.simulation as SW
-from qrw._paths import TABS_DIR, PLOTS_DIR
+from qrw._paths import DATA_DIR, PLOTS_DIR
 
 
 def walk_variance(theta,time):
@@ -27,10 +27,10 @@ def plot_variance_quantum(angles: np.ndarray, time: int = 20, name: str = ""):
         ax.plot(t,np.sqrt(1-np.sin(angle))*t,c=str(0.7*np.abs(np.cos(angle))))
     plt.savefig(PLOTS_DIR / f"Walk_Variance{name}.png",dpi=150)
 
-def tab_variance_quantum(angles: np.ndarray, time: int = 20, name: str = ""):
+def tab_variance_quantum(angles: np.ndarray, time: int = 20):
     ts = np.arange(1,time+1,1)
     variances = [walk_variance(angle,time) for angle in angles]
-    with io.open(TABS_DIR / f"Variances_Quantum_{name}.dat","w") as file:
+    with io.open(DATA_DIR / "Variances_Quantum.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(variance[i]) for variance in variances])+"\n")
 
@@ -54,13 +54,13 @@ def plot_variance_classical(corrs: float, bias: float = 0.5, time: int = 20, nam
     plt.savefig(PLOTS_DIR / f"Correlated_Variance_{name}.png",dpi=150)
     plt.close()
 
-def tab_variance_classical(corrs: list, bias: float = 0.5, time: int = 20, name: str = ""):
+def tab_variance_classical(corrs: list, bias: float = 0.5, time: int = 20):
     ts = np.arange(1,time+1,1)
     variances = [correlated_variance(corr,bias,time) for corr in corrs]
-    with io.open(TABS_DIR / f"Correlated_Variance_{name}.dat","w") as file:
+    with io.open(DATA_DIR / "Correlated_Variance.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(variance[i]+10**(-10)) for variance in variances])+"\n")
-    with io.open(TABS_DIR / f"Correlated_Variance_{name}_ext.dat","w") as file:
+    with io.open(DATA_DIR / "Correlated_Variance_ext.dat","w") as file:
         for i,t in enumerate(ts):
             file.write(str(t)+"\t"+"\t".join([str(np.sqrt((1+corr)/(1-corr))*np.sqrt(t)) for corr in corrs])+"\n")
 

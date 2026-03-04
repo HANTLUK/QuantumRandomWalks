@@ -8,7 +8,7 @@ from qrw.analytics.limiting_distribution import (
     limit_distr_quantum_param,
     lambda_parameter_coord,
 )
-from qrw._paths import TABS_DIR, PLOTS_DIR
+from qrw._paths import DATA_DIR, PLOTS_DIR
 
 
 def tab_limit_classical():
@@ -16,7 +16,7 @@ def tab_limit_classical():
     corrs = np.linspace(-1,1,10)
     xs = [limit_distr_classical(corr,samples)[0] for corr in corrs][0]
     limit_dists = [limit_distr_classical(corr,samples)[1] for corr in corrs]
-    with io.open(TABS_DIR / "Classical_Distribution.dat","w") as file:
+    with io.open(DATA_DIR / "Classical_Distribution.dat","w") as file:
         for i,x in enumerate(xs):
             file.write(str(x)+"\t"+"\t".join([str(limit_dist[i]) for limit_dist in limit_dists])+"\n")
 
@@ -30,7 +30,7 @@ def tab_limit_quant():
     phiss = [np.linspace(theta/2,np.pi/4+theta/2,num_phis),np.linspace(np.pi/4-theta/2,(np.pi - theta)/2,num_phis)]
     xis = [0,np.pi]
     limit_dists = [[limit_distr_quantum_param(theta,phi,xi,samples) for phi in phis] for xi,phis in zip(xis,phiss)]
-    with io.open(TABS_DIR / "Quantum_Distribution.dat","w") as file:
+    with io.open(DATA_DIR / "Quantum_Distribution.dat","w") as file:
         file.write(str(limit_dists[0][0][0][0]-0.000001) + "\t" + "\t".join(["0.001" for _ in range(2*num_phis+2)])+"\n")
         for i in range(samples):
             file.write(str(limit_dists[0][0][0][i])+"\t"+"\t".join(["\t".join([str(limit_dist[1][i]) for limit_dist in limit_distss]) for limit_distss in limit_dists])+"\n")

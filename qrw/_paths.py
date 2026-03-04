@@ -1,8 +1,11 @@
 """
 Project root anchor and output directory constants.
 
-Directory names reflect the current Phase 2 structure.
-Phase 4 will rename these to output/data/, output/figures/, etc.
+All output is written to output/ subdirectories:
+  output/data/        .dat tabular data files
+  output/figures/     .tex/.pdf gnuplot/cairolatex figures
+  output/plots/       .png matplotlib plots
+  output/animations/  .gif walk animations
 """
 
 from pathlib import Path
@@ -19,8 +22,8 @@ def _make(path: Path) -> Path:
     return path
 
 
-# Output directory constants (Phase 2 names — Phase 4 renames these)
-TABS_DIR: Path = _make(PROJECT_ROOT / "Tabs")
-FIGURES_DIR: Path = _make(PROJECT_ROOT / "Figures")
-PLOTS_DIR: Path = _make(PROJECT_ROOT / "Plots")
-ANIMATIONS_DIR: Path = _make(PROJECT_ROOT / "Animations")
+# Phase 4 output directory structure
+DATA_DIR: Path = _make(PROJECT_ROOT / "output" / "data")
+FIGURES_DIR: Path = _make(PROJECT_ROOT / "output" / "figures")
+PLOTS_DIR: Path = _make(PROJECT_ROOT / "output" / "plots")
+ANIMATIONS_DIR: Path = _make(PROJECT_ROOT / "output" / "animations")
