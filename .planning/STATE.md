@@ -2,26 +2,13 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: unknown
-last_updated: "2026-03-02T19:02:31.064Z"
-progress:
-  total_phases: 3
-  completed_phases: 3
-  total_plans: 6
-  completed_plans: 6
----
-
----
-gsd_state_version: 1.0
-milestone: v1.0
-milestone_name: milestone
 status: in_progress
-last_updated: "2026-03-02T19:10:00Z"
+last_updated: "2026-03-04T13:45:25Z"
 progress:
   total_phases: 5
   completed_phases: 3
-  total_plans: 4
-  completed_plans: 4
+  total_plans: 8
+  completed_plans: 7
 ---
 
 # Project State
@@ -31,23 +18,23 @@ progress:
 See: .planning/PROJECT.md (updated 2026-03-01)
 
 **Core value:** The restructured code must reproduce every figure and animation from the paper identically — no behavioral changes, only structural and documentation improvements.
-**Current focus:** Phase 3 — Module Migration
+**Current focus:** Phase 4 — Output Directory and Gnuplot Pipeline
 
 ## Current Position
 
-Phase: 3 of 5 (Module Migration) — COMPLETE
-Plan: 4 of 4 in current phase — COMPLETE
-Status: Plan 03-04 complete — animation_walks.py, Quantum_Coin.py, symmetry_walk.py migrated to qrw/animation/walks.py, qrw/coin/correlation.py, qrw/coin/symmetry.py; MIG-11 verified (zero legacy imports, zero relative imports across entire qrw/ tree); all 10 root-level migration targets deleted
-Last activity: 2026-03-02 — All 3 final migration scripts moved to qrw/; MIG-08, MIG-09, MIG-10, MIG-11 satisfied; Phase 3 complete
+Phase: 4 of 5 (Output Directory and Gnuplot Pipeline) — IN PROGRESS
+Plan: 1 of 2 in current phase — COMPLETE
+Status: Plan 04-01 complete — TABS_DIR renamed to DATA_DIR; all output files migrated to output/{data,figures,plots,animations}/; legacy directories removed; .dat filenames cleaned
+Last activity: 2026-03-04 — Python path constants updated, 68 output files moved via git mv, 4 legacy dirs removed
 
-Progress: [██████░░░░] 60%
+Progress: [███████░░░] 70%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 4 (Phase 3 complete)
+- Total plans completed: 7 (Phase 4 plan 1 complete)
 - Average duration: 4 min
-- Total execution time: 0.10 hours
+- Total execution time: 0.15 hours
 
 **By Phase:**
 
@@ -56,10 +43,11 @@ Progress: [██████░░░░] 60%
 | 01-pre-restructuring-audit | 1 | 2 min | 2 min |
 | 02-package-skeleton-and-infrastructure | 1 | 2 min | 2 min |
 | 03-module-migration | 4 of 4 | 21 min | 5 min |
+| 04-output-directory-and-gnuplot-pipeline | 1 of 2 | 3 min | 3 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 (2 min), 02-01 (2 min), 03-01 (5 min), 03-02 (3 min), 03-03 (5 min), 03-04 (8 min)
-- Trend: Consistent fast execution for migration phases
+- Last 5 plans: 03-01 (5 min), 03-02 (3 min), 03-03 (5 min), 03-04 (8 min), 04-01 (3 min)
+- Trend: Consistent fast execution
 
 *Updated after each plan completion*
 
@@ -99,6 +87,10 @@ Recent decisions affecting current work:
 - [03-04]: Dead imports (linalg, qiskit, functools.reduce, io) removed from animation/walks.py — none used in function bodies
 - [03-04]: qrw/coin/correlation.py standalone (numpy+qiskit) — no intra-project import changes needed
 - [03-04]: MIG-11 verified via grep — zero bare-module imports, zero relative imports across entire qrw/ tree; all 19 intra-package import lines use qrw.X.Y form
+- [04-01]: TABS_DIR renamed to DATA_DIR across all Python modules -- clearer semantic name for tabular data
+- [04-01]: All output paths consolidated under output/ with four subdirectories: data, figures, plots, animations
+- [04-01]: Trailing underscores removed from .dat filenames (e.g., Correlated_Variance_.dat -> Correlated_Variance.dat)
+- [04-01]: name parameter removed from tab_variance_quantum() and tab_variance_classical() -- only ever called with empty string
 
 ### Pending Todos
 
@@ -112,6 +104,6 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-03-02T19:10:00Z
-Stopped at: Completed 03-04-PLAN.md — animation and coin modules migrated; MIG-11 verified; Phase 3 complete
-Resume file: .planning/phases/03-module-migration/03-04-SUMMARY.md
+Last session: 2026-03-04T13:45:25Z
+Stopped at: Completed 04-01-PLAN.md — Python path constants updated, all output files migrated to output/ subdirectories
+Resume file: .planning/phases/04-output-directory-and-gnuplot-pipeline/04-01-SUMMARY.md
