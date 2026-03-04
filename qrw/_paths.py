@@ -17,7 +17,18 @@ PROJECT_ROOT: Path = Path(__file__).resolve().parent.parent
 
 
 def _make(path: Path) -> Path:
-    """Create directory if it does not exist and return it."""
+    """Create directory if it does not exist and return it.
+
+    Parameters
+    ----------
+    path : Path
+        Directory path to create.
+
+    Returns
+    -------
+    Path
+        The same path, guaranteed to exist on disk.
+    """
     path.mkdir(parents=True, exist_ok=True)
     return path
 

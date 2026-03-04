@@ -1,80 +1,127 @@
 import numpy as np
+import numpy.typing as npt
 from numpy import linalg as la
 from qiskit import quantum_info as qi
 
 
-def classically_correlated_matrix(correlation_parameter: float) -> np.ndarray:
-    """
-    Matrix for the classically correlated_ walk
-    Args:
-        correlation_parameter: parametrization
-    Returns:
-        matrix: parametrized by corr
+def classically_correlated_matrix(
+    correlation_parameter: float,
+) -> npt.NDArray[np.float64]:
+    """Stochastic matrix for the classically correlated walk.
+
+    Parameters
+    ----------
+    correlation_parameter : float
+        Correlation parameter in [0, 1].
+
+    Returns
+    -------
+    NDArray[np.float64]
+        2x2 doubly-stochastic matrix parametrized by *correlation_parameter*.
     """
     corr = correlation_parameter
     return np.array([[(1+corr)/2,(1-corr)/2],[(1-corr)/2,(1+corr)/2]])
 
-def classically_correlated_state(bias_parameter: float) -> np.ndarray:
-    """
-    Initial state for the classically correlated_ walk
-    Args:
-        bias_parameter: parametrization
-    Returns:
-        state: parametrized by corr
+def classically_correlated_state(
+    bias_parameter: float,
+) -> npt.NDArray[np.float64]:
+    """Initial probability state for the classically correlated walk.
+
+    Parameters
+    ----------
+    bias_parameter : float
+        Bias parameter in [0, 1].
+
+    Returns
+    -------
+    NDArray[np.float64]
+        2-element probability vector ``[bias, 1 - bias]``.
     """
     bias = bias_parameter
     return np.array([bias,1.-bias])
 
-def unitary_param(theta: float, phi_1: float, phi_2: float):
-    """
-    Unitary in the Hopf Parametrization
-    Args:
-        theta: theta
-        phi_1: phi_1
-        phi_2: phi_2
-    Returns:
-        unitary: parametrized by Hopf parameters
+def unitary_param(
+    theta: float, phi_1: float, phi_2: float,
+) -> npt.NDArray[np.complexfloating]:
+    """SU(2) coin operator in the Hopf parametrization.
+
+    Parameters
+    ----------
+    theta : float
+        Polar angle controlling the splitting ratio.
+    phi_1 : float
+        First azimuthal phase.
+    phi_2 : float
+        Second azimuthal phase.
+
+    Returns
+    -------
+    NDArray[np.complexfloating]
+        2x2 unitary matrix parametrized by the Hopf coordinates.
     """
     return np.array([[np.cos(theta)*np.exp(1.j*(phi_1+phi_2)/2),np.sin(theta)*np.exp(1.j*(phi_1 - phi_2)/2)],[-np.sin(theta)*np.exp(-1.j*(phi_1 - phi_2)/2),np.cos(theta)*np.exp(-1.j*(phi_1+phi_2)/2)]])
 
-def unitary_theta(theta: float):
-    """
-    Unitary in the Hopf Parametrization
-    Args:
-        theta: theta
-    Returns:
-        unitary: parametrized by Hopf parameter theta
+def unitary_theta(theta: float) -> npt.NDArray[np.complexfloating]:
+    """SU(2) coin operator with only the theta Hopf parameter.
+
+    Parameters
+    ----------
+    theta : float
+        Polar angle controlling the splitting ratio.
+
+    Returns
+    -------
+    NDArray[np.complexfloating]
+        2x2 real-valued rotation matrix (special case phi_1 = phi_2 = 0).
     """
     return np.array([[np.cos(theta),np.sin(theta)],[-np.sin(theta),np.cos(theta)]])
 
-def unitary_symmetric(theta: float):
-    """
-    Unitary for symmetric walks
-    Args:
-        theta: angle for amplitudes
-    Returns:
-        unitary: (cos(theta), i sin(theta), i sin(theta), cos(theta))
+def unitary_symmetric(theta: float) -> npt.NDArray[np.complexfloating]:
+    """Coin operator that produces spatially symmetric quantum walks.
+
+    Parameters
+    ----------
+    theta : float
+        Angle controlling the splitting amplitudes.
+
+    Returns
+    -------
+    NDArray[np.complexfloating]
+        2x2 unitary with entries ``[[cos, i*sin], [i*sin, cos]]``.
     """
     return np.array([[np.cos(theta),1.j*np.sin(theta)],[1.j*np.sin(theta),np.cos(theta)]])
 
-def psi_param(phi: float, xi: float):
-    """
-    Initial State
-    Args:
-        phi: angle for amplitudes
-        xi: relative phase
-    Returns:
-        psi = cos(phi) up + sin(phi) exp(i xi) down
+def psi_param(phi: float, xi: float) -> npt.NDArray[np.complexfloating]:
+    """Initial coin state in the angular parametrization.
+
+    Parameters
+    ----------
+    phi : float
+        Angle controlling the amplitude ratio.
+    xi : float
+        Relative phase between the two coin components.
+
+    Returns
+    -------
+    NDArray[np.complexfloating]
+        2-element state vector ``[cos(phi), sin(phi) * exp(i*xi)]``.
     """
     return np.array([np.cos(phi),np.sin(phi)*np.exp(1.j*xi)])
 
-def symmetric_initial_state(U: np.ndarray):
-    """
-    Calculates the states that give a symmetric walk for that unitary.
-    Args:
-        U: Unitary
-    Returns:
-        psi_1, psi_2: States
+def symmetric_initial_state(
+    U: npt.NDArray[np.complexfloating],
+) -> list[npt.NDArray[np.complexfloating]]:
+    """Compute the two initial states that yield a symmetric walk for *U*.
+
+    Parameters
+    ----------
+    U : NDArray[np.complexfloating]
+        2x2 unitary coin operator.
+
+    Returns
+    -------
+    list[NDArray[np.complexfloating]]
+        Two-element list ``[psi_1, psi_2]`` of 2-element state vectors.
     """
     U_dagger = U.conj().T
     ARGA = np.angle(U[0][0])
@@ -87,9 +134,20 @@ def symmetric_initial_state(U: np.ndarray):
     psi_2 = np.dot(U_dagger,psi_2)
     return [psi_1, psi_2]
 
-def check_symmetric_initial_state(U: np.ndarray):
-    """
-    Checks whether the initial state(s) and the unitary are compatible
+def check_symmetric_initial_state(
+    U: npt.NDArray[np.complexfloating],
+) -> bool:
+    """Verify that the symmetric initial states are compatible with *U*.
+
+    Parameters
+    ----------
+    U : NDArray[np.complexfloating]
+        2x2 unitary coin operator.
+
+    Returns
+    -------
+    bool
+        Always ``True``; diagnostic angles are printed to stdout.
     """
     U_dagger = U.conj().T
     Id = U_dagger @ U
