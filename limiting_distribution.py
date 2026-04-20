@@ -5,7 +5,7 @@ import io
 
 import parametrization_walks as PW
 
-def limit_distr_classical(corr: float, samples):
+def limit_distr_classical(corr: float, samples, t = 1):
     """
     Classical Limiting distribution
     Args:
@@ -15,7 +15,20 @@ def limit_distr_classical(corr: float, samples):
         p(x)
     """
     x = np.linspace(-10,10,samples)
-    sigma = np.sqrt((1+corr)/(1-corr))
+    sigma = np.sqrt((1+corr)/(1-corr)*t)
+    return [x,1/np.sqrt(2*np.pi*sigma**2)*np.exp(-x**2/2/sigma**2)]
+
+def limit_distr_classical_x(corr: float, samples, t = 1):
+    """
+    Classical Limiting distribution
+    Args:
+        corr: correlation
+        x: range
+    Returns:
+        p(x)
+    """
+    x = np.linspace(-t,t,samples)
+    sigma = np.sqrt((1+corr)/(1-corr)*t)
     return [x,1/np.sqrt(2*np.pi*sigma**2)*np.exp(-x**2/2/sigma**2)]
 
 def lambda_parameter(unitary: np.ndarray, psi: np.ndarray):
@@ -57,6 +70,22 @@ def limit_distr_quantum(unitary: np.ndarray, psi: np.ndarray, samples = 100):
     x = np.linspace(-a+0.00001,a-0.00001,samples)
     lamb = lambda_parameter(unitary,psi)
     return [x,(np.sqrt(1-a**2)*(1-lamb*x))/np.pi*(1-x**2)/np.sqrt(a**2-x**2)]
+
+def limit_distr_quantum_param_x(theta, phi, xi, samples, t):
+    """
+    Limiting distribution for arbitrary unitary and state
+    Args:
+        theta: theta
+        phi: phi
+        xi: xi
+        samples: number of samples in x range
+    Returns:
+        p(x)
+    """
+    a = np.cos(theta)
+    x = np.linspace(-a+0.00001,a-0.00001,samples)
+    lamb = lambda_parameter_coord(theta,phi,xi)
+    return [t*x,1/t*(np.sqrt(1-a**2)*(1-lamb*x))/np.pi*(1-x**2)/np.sqrt(a**2-x**2)]
 
 def limit_distr_quantum_param(theta, phi, xi, samples = 100):
     """
